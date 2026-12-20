@@ -1,0 +1,33 @@
+name: Shell quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  bash-check:
+    name: Validate Bash scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check shell syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          scripts=( *.sh )
+          if (( ${#scripts[@]} == 0 )); then
+            echo "No shell scripts found."
+            exit 0
+          fi
+          for script in "${scripts[@]}"; do
+            echo "Checking ${script}"
+            bash -n "${script}"
+          done
