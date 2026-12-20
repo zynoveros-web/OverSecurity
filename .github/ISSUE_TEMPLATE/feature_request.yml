@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a safe, useful improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe your proposed feature
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Compatibility or safety considerations
+      description: Mention Android/Termux limitations if relevant.
+    validations:
+      required: false
