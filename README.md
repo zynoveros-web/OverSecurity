@@ -48,21 +48,29 @@ OverSecurity brings practical device checks, privacy guidance, and network visib
 
 ## ◈ Quick install
 
-> **Requires:** Android + [Termux](https://termux.dev/) from a trusted source.
+> **Requires:** Android + the Termux app. Do not run these commands in Windows CMD, PowerShell, or a normal Linux terminal.
+
+**Fresh install — copy this entire line into Termux:**
 
 ```bash
-pkg update -y && pkg install -y git
-git clone https://github.com/zynoveros-web/OverSecurity.git
-cd OverSecurity
-chmod +x *.sh
-./install.sh
+pkg update -y && pkg install -y curl git && curl -fsSL https://raw.githubusercontent.com/zynoveros-web/OverSecurity/main/install.sh | bash
 ```
 
-Start the toolkit:
+When it finishes, close and reopen Termux, then run:
 
 ```bash
 oversecurity
 ```
+
+The installer detects an existing checkout, installs the launcher in Termux's executable path, and keeps the project files in your home directory.
+
+### If installation fails
+
+- **`pkg: command not found`** — you are not inside the Termux app.
+- **GitHub / network error** — check your connection, then retry the install command.
+- **Permission denied** — run the installer through the command above; it does not require root.
+- **Command not found after install** — close and reopen Termux, then try `oversecurity`.
+- **Old or broken checkout** — rename or remove `~/OverSecurity`, then rerun the fresh-install command. This removes only the project checkout if you choose to delete it; back up any reports or VPN files you want to keep.
 
 ## ◈ Updating
 
